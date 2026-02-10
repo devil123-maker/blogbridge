@@ -1,0 +1,10 @@
+{% extends 'blog/base.html'%}
+{% block content%}
+{% load static %}
+<form method="post">
+    {%csrf_token%}
+    <p>Are you sure you want to delete <b>{{ post.title }}</b>?</p>
+    <button class="btn btn-danger">Yes, Delete</button>
+    <a href="/mypost" class="btn btn-secondary">Cancel</a>
+</form>
+{%endblock%}

@@ -1,0 +1,58 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+{% load static %}
+<style>
+  .card {
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+</style>
+<h3 class="mb-4 mt-4">
+  Search results for "{{ query }}"
+</h3>
+
+{% if users %}
+  <div class="row g-4">
+    {% for user in users %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card border-0 shadow-sm h-100 text-center rounded-4">
+
+          <!-- Avatar -->
+          <div class="mt-4">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto"
+                 style="width: 64px; height: 64px; font-size: 24px;">
+              {{ user.username|first|upper }}
+            </div>
+          </div>
+
+          <!-- Card body -->
+          <div class="card-body">
+            <h5 class="fw-semibold mb-1">@{{ user.username }}</h5>
+            <p class="text-muted small mb-3">
+              BlogBridge Creator
+            </p>
+
+            <a href="{% url 'blog:user_posts' user.username %}"
+               class="btn btn-outline-primary btn-sm rounded-pill px-4">
+              View Posts
+            </a>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center text-muted mt-5">
+    <h5>No users found 😕</h5>
+    <p>Try searching with a different name</p>
+  </div>
+{% endif %}
+
+
+
+{%endblock%}
