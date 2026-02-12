@@ -39,7 +39,7 @@ def newPost(request):
     if request.method == 'POST':
         title = request.POST.get('title')
         content = request.POST.get('content')
-        author = request.user
+        
         npost = models.Post(title=title, content=content, author = request.user)
         npost.save()
         return redirect('/home')
